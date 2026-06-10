@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Sistema de diseño — Paleta café elegante / neutros cálidos
+   ============================================================ */
+@theme {
+  /* Paleta */
+  --color-cream: #faf6f1;       /* fondo marfil cálido */
+  --color-sand: #f1e9df;        /* superficie alterna */
+  --color-taupe: #ede4d8;       /* superficie clara / tarjetas */
+  --color-mocha: #a47551;       /* café medio (acento suave) */
+  --color-mocha-dark: #8a6244;  /* hover del moca */
+  --color-espresso: #3e2c20;    /* café profundo (headers) */
+  --color-coffee: #2e241c;      /* texto principal */
+  --color-champagne: #b08d57;   /* acento dorado tenue */
+  --color-muted: #7a6a5c;       /* texto secundario */
+  --color-line: #e2d6c8;        /* bordes/divisores */
+
+  /* Tipografías */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Sombras suaves y cálidas */
+  --shadow-soft: 0 4px 20px -8px rgba(62, 44, 32, 0.18);
+  --shadow-card: 0 10px 30px -12px rgba(62, 44, 32, 0.25);
+}
+
+/* Estilos base */
+html {
+  scroll-behavior: smooth;
+  /* Compensa la navbar fija al saltar a una sección con #ancla */
+  scroll-padding-top: 5.5rem;
+}
+
+/* Accesibilidad: si el usuario prefiere menos movimiento, lo desactivamos */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Estilos base dentro de @layer base para que las utilidades de Tailwind
+   (color de texto, etc.) siempre tengan prioridad sobre estas reglas. */
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-coffee);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-espresso);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-cream);
+  }
+}
+
+/* Utilidad: contenedor con ancho máximo y padding cómodo */
+.container-x {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* Etiqueta tipo "kicker" sobre los títulos de sección */
+.kicker {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-mocha);
+}
