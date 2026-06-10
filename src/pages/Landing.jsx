@@ -111,7 +111,11 @@ export default function Landing() {
       {/* ───────────── CONTACTO ───────────── */}
       <section id="contacto" className="bg-sand/60 py-28">
         <div className="container-x max-w-3xl text-center">
-          <div className="mx-auto max-w-md">
+          <Reveal>
+            <h2 className="text-5xl sm:text-6xl">Contacto</h2>
+          </Reveal>
+
+          <div className="mx-auto mt-12 max-w-md">
             <Reveal
               as="a"
               href={`mailto:${site.email}`}
