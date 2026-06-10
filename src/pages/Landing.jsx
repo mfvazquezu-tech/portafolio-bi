@@ -111,16 +111,7 @@ export default function Landing() {
       {/* ───────────── CONTACTO ───────────── */}
       <section id="contacto" className="bg-sand/60 py-28">
         <div className="container-x max-w-3xl text-center">
-          <Reveal>
-            <p className="kicker mb-3">Contacto</p>
-            <h2 className="text-5xl sm:text-6xl">Conversemos</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-muted">
-              ¿Tienes un proyecto de datos en mente o buscas a alguien que dé
-              vida a tu información? Me encantaría saber de ti.
-            </p>
-          </Reveal>
-
-          <div className="mx-auto mt-12 max-w-md">
+          <div className="mx-auto max-w-md">
             <Reveal
               as="a"
               href={`mailto:${site.email}`}
